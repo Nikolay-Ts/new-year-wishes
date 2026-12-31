@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#7A1C1C">
+    <meta name="description" content="Pick a slice of virtual Bulgarian Banitsa to uncover your lucky New Year fortune (късмет) for 2027. Available in English, Bulgarian, and French.">
+    <meta property="og:title" content="New Year's Banitsa Fortunes (Късмети) - 2027">
+    <meta property="og:description" content="Pick a slice of virtual Banitsa to reveal your lucky fortune for 2027! Available in English, Bulgarian, and French.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%237A1C1C' stroke='%23E5A93C' stroke-width='4'/%3E%3Ccircle cx='50' cy='50' r='36' fill='%23E5A93C'/%3E%3Ctext x='50' y='63' text-anchor='middle' font-size='44'%3E%F0%9F%8D%80%3C/text%3E%3C/svg%3E">
+    <title>New Year's Banitsa Fortunes (Късмети) - 2027</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FFF8E7',
+                        'cream-dark': '#F5E6C4',
+                        gold: '#E5A93C',
+                        'gold-dark': '#C4831D',
+                        burgundy: '#7A1C1C',
+                        'burgundy-light': '#9E2A2B',
+                        'burgundy-dark': '#4E1111',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        serif: ['Lora', 'Georgia', 'Cambria', 'Times New Roman', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts: Inter & Lora (full Latin-Ext + Cyrillic support) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;1,500;1,600&display=swap" rel="stylesheet">
+
+    <style>
+        html, body {
+            overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        /* Festive warm background pattern */
+        body {
+            background-color: #FFF8E7;
+            background-image: radial-gradient(rgba(229, 169, 60, 0.16) 1px, transparent 1px),
+                              radial-gradient(rgba(122, 28, 28, 0.06) 1px, #FFF8E7 1px);
+            background-size: 36px 36px;
+            background-position: 0 0, 18px 18px;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
+        }
+
+        /* Better mobile tap behavior */
+        button, [role="button"], input {
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Subtle spin / hover glow for the Banitsa wheel */
+        .banitsa-wheel {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+            filter: drop-shadow(0 12px 22px rgba(78, 17, 17, 0.22));
+        }
+        @media (hover: hover) {
+            .banitsa-wheel:hover {
+                transform: scale(1.03);
+                filter: drop-shadow(0 20px 34px rgba(122, 28, 28, 0.3));
+            }
+        }
+        .banitsa-wheel:active {
+            transform: scale(0.97);
+        }
+
+        .banitsa-slice {
+            cursor: pointer;
+            transition: opacity 0.18s ease, filter 0.18s ease;
+            outline: none;
+        }
+        @media (hover: hover) {
+            .banitsa-slice:hover {
+                opacity: 0.88;
+            }
+        }
+        .banitsa-slice:focus-visible {
+            filter: brightness(1.12);
+            stroke: #7A1C1C;
+            stroke-width: 4.5;
+        }
+
+        /* Reveal card pop-in animation */
+        @keyframes slipReveal {
+            0% { opacity: 0; transform: scale(0.9) translateY(18px) rotate(-1.2deg); }
+            65% { opacity: 1; transform: scale(1.02) translateY(-3px) rotate(0.4deg); }
+            100% { opacity: 1; transform: scale(1) translateY(0) rotate(0deg); }
+        }
+        .animate-slip {
+            animation: slipReveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Confetti fall animation */
+        @keyframes confettiFall {
+            0% { transform: translate3d(0, -15vh, 0) rotate(0deg); opacity: 1; }
+            85% { opacity: 1; }
+            100% { transform: translate3d(0, 105vh, 0) rotate(720deg); opacity: 0; }
+        }
+        .confetti-piece {
+            position: fixed;
+            top: -20px;
+            width: 9px;
+            height: 15px;
+            border-radius: 3px;
+            pointer-events: none;
+            z-index: 50;
+            will-change: transform;
+            animation: confettiFall linear forwards;
+        }
+
+        /* Respect reduced motion preference */
+        @media (prefers-reduced-motion: reduce) {
+            .animate-slip {
+                animation: none;
+            }
+            .banitsa-wheel {
+                transition: none;
+            }
+            .confetti-piece {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-[100dvh] text-stone-800 flex flex-col font-sans antialiased">
+
+    <!-- Confetti Container -->
+    <div id="confettiContainer" aria-hidden="true"></div>
+
+    <!-- Top Language Switcher -->
+    <nav aria-label="Language switcher" class="w-full max-w-4xl mx-auto px-4 pt-4 sm:pt-6 flex justify-center sm:justify-end">
+        <div class="inline-flex items-center p-1 rounded-full bg-white/90 border border-gold/50 shadow-sm backdrop-blur-sm" role="group">
+            <button
+                type="button"
+                data-lang="en"
+                aria-pressed="true"
+                class="lang-btn min-h-[40px] px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 cursor-pointer"
+            >
+                <span aria-hidden="true">🇬🇧</span>
+                <span>EN</span>
+            </button>
+            <button
+                type="button"
+                data-lang="bg"
+                aria-pressed="false"
+                class="lang-btn min-h-[40px] px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 cursor-pointer"
+            >
+                <span aria-hidden="true">🇧🇬</span>
+                <span>БГ</span>
+            </button>
+            <button
+                type="button"
+                data-lang="fr"
+                aria-pressed="false"
+                class="lang-btn min-h-[40px] px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 cursor-pointer"
+            >
+                <span aria-hidden="true">🇫🇷</span>
+                <span>FR</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="w-full max-w-4xl mx-auto px-4 pt-4 sm:pt-6 pb-3 sm:pb-4 text-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-burgundy/10 border border-gold/50 text-burgundy text-[11px] sm:text-sm font-semibold tracking-wide uppercase mb-3 sm:mb-4">
+            <span aria-hidden="true">🇧🇬</span>
+            <span id="badgeText">Bulgarian New Year Tradition • 2026 → 2027</span>
+        </div>
+        <h1 id="mainTitle" class="text-2xl sm:text-5xl font-extrabold text-burgundy tracking-tight mb-2.5 sm:mb-3 leading-tight">
+            New Year's Banitsa Fortunes
+        </h1>
+        <p id="subtitleText" class="text-sm sm:text-lg text-stone-600 max-w-2xl mx-auto leading-relaxed px-1">
+            Pick a slice of our virtual <span class="font-semibold text-burgundy">Banitsa</span> to uncover your lucky paper (<span class="italic font-serif text-burgundy">късмет</span>) for <strong>2027</strong>!
+        </p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-3 sm:py-4 flex flex-col items-center">
+
+        <!-- Optional Name Input for Personalization -->
+        <div class="w-full max-w-sm mb-5 sm:mb-6">
+            <label for="userNameInput" id="nameInputLabel" class="block text-xs font-semibold uppercase tracking-wider text-burgundy/80 text-center mb-1.5">
+                Your Name (Optional — for sharing)
+            </label>
+            <input
+                type="text"
+                id="userNameInput"
+                autocomplete="given-name"
+                placeholder="e.g., Maria, Alex..."
+                maxlength="32"
+                class="w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-white/95 border border-gold/60 text-center text-base text-stone-800 placeholder-stone-400 shadow-sm focus:outline-none focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 transition"
+            >
+        </div>
+
+        <!-- Interactive Banitsa Wheel Section -->
+        <section id="banitsaSection" class="w-full flex flex-col items-center mb-7 sm:mb-8">
+            <div class="relative w-[min(74vw,17.5rem)] h-[min(74vw,17.5rem)] sm:w-80 sm:h-80 select-none">
+                <svg id="banitsaSvg" viewBox="0 0 300 300" class="w-full h-full banitsa-wheel" role="group" aria-label="Interactive Bulgarian Banitsa pastry wheel. Tap any slice to reveal your fortune.">
+                    <!-- Outer baking pan rim -->
+                    <circle cx="150" cy="150" r="145" fill="#4E1111" stroke="#E5A93C" stroke-width="4" />
+                    <circle cx="150" cy="150" r="138" fill="#FFF8E7" />
+                    <!-- Slices populated dynamically via JS -->
+                    <g id="banitsaSlices"></g>
+                    <!-- Center decorative knot -->
+                    <circle cx="150" cy="150" r="24" fill="#7A1C1C" stroke="#FFF8E7" stroke-width="3" pointer-events="none" />
+                    <text x="150" y="156" text-anchor="middle" font-size="18" fill="#FFF8E7" pointer-events="none">✨</text>
+                </svg>
+            </div>
+            <p id="wheelHintText" class="mt-3.5 sm:mt-4 text-xs sm:text-sm font-medium text-burgundy/80 text-center px-2">
+                Tap any slice of the Banitsa or use the button below
+            </p>
+
+            <!-- Prominent Random Fortune Button -->
+            <button
+                type="button"
+                id="randomFortuneBtn"
+                class="mt-4 sm:mt-5 w-full max-w-xs sm:w-auto min-h-[52px] px-7 sm:px-8 py-3.5 sm:py-4 rounded-2xl bg-gradient-to-r from-burgundy via-burgundy-light to-burgundy text-cream font-semibold text-base sm:text-lg shadow-lg shadow-burgundy/30 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200 border border-gold/50 flex items-center justify-center gap-2.5 cursor-pointer"
+            >
+                <span class="text-xl" aria-hidden="true">🎲</span>
+                <span id="randomFortuneBtnText">Pick My Lucky Piece</span>
+            </button>
+        </section>
+
+        <!-- Revealed Fortune Paper Slip Card (Hidden initially) -->
+        <section id="fortuneCardContainer" class="hidden w-full max-w-lg mb-8 sm:mb-10" aria-live="polite">
+            <div id="fortuneCardInner" class="animate-slip relative bg-white rounded-3xl p-5 sm:p-8 border-2 border-gold shadow-2xl text-center">
+                <!-- Decorative emoji badge -->
+                <div class="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gold/20 border border-gold/40 text-3xl sm:text-4xl mb-3.5 sm:mb-4 shadow-inner" id="fortuneEmoji" aria-hidden="true">
+                    🍀
+                </div>
+
+                <p id="fortuneOwnerLabel" class="text-xs font-bold uppercase tracking-widest text-gold-dark mb-1.5">
+                    Your Lucky 2027 Fortune
+                </p>
+
+                <span id="fortuneCategory" class="inline-block px-3.5 py-1 rounded-full bg-burgundy text-cream text-xs font-bold uppercase tracking-wider mb-4 sm:mb-5">
+                    Luck
+                </span>
+
+                <blockquote id="fortuneText" class="font-serif text-lg sm:text-2xl text-stone-800 italic leading-relaxed mb-5 sm:mb-6 px-1 sm:px-2">
+                    "Your fortune will appear here."
+                </blockquote>
+
+                <div class="h-px w-24 bg-gold/50 mx-auto mb-5"></div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-3">
+                    <button
+                        type="button"
+                        id="nativeShareBtn"
+                        class="hidden w-full sm:w-auto min-h-[48px] px-5 py-3 rounded-xl bg-burgundy hover:bg-burgundy-light active:scale-[0.98] text-cream font-bold text-sm sm:text-base shadow-md transition items-center justify-center gap-2 cursor-pointer"
+                    >
+                        <span aria-hidden="true">📤</span>
+                        <span id="nativeShareBtnText">Share</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        id="copyFortuneBtn"
+                        class="w-full sm:w-auto min-h-[48px] px-5 py-3 rounded-xl bg-gold hover:bg-gold-dark active:scale-[0.98] text-burgundy-dark font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                        <span aria-hidden="true">📋</span>
+                        <span id="copyFortuneBtnText">Copy to Share</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        id="pickAgainBtn"
+                        class="w-full sm:w-auto min-h-[48px] px-5 py-3 rounded-xl bg-white hover:bg-cream active:scale-[0.98] text-burgundy border-2 border-burgundy/30 font-semibold text-sm sm:text-base shadow-sm hover:border-burgundy transition flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                        <span aria-hidden="true">🔄</span>
+                        <span id="pickAgainBtnText">Pick Another</span>
+                    </button>
+                </div>
+
+                <!-- Copy confirmation feedback -->
+                <p id="copyFeedback" class="hidden mt-3 text-sm font-semibold text-emerald-700" role="status">
+                    Copied! Ready to paste in Slack, Teams, or email.
+                </p>
+            </div>
+        </section>
+
+        <!-- View All Fortunes Toggleable Section -->
+        <section class="w-full max-w-4xl mx-auto mt-1 sm:mt-2 mb-10 sm:mb-12">
+            <div class="text-center">
+                <button
+                    type="button"
+                    id="toggleAllBtn"
+                    aria-expanded="false"
+                    aria-controls="allFortunesContainer"
+                    class="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-full bg-white hover:bg-gold/10 active:scale-[0.98] text-burgundy font-semibold text-sm border border-gold/50 shadow-sm transition cursor-pointer"
+                >
+                    <span id="toggleAllIcon" aria-hidden="true">📜</span>
+                    <span id="toggleAllText">See All Fortunes</span>
+                    <svg id="toggleChevron" class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+            </div>
+
+            <div id="allFortunesContainer" class="hidden mt-5 sm:mt-6">
+                <!-- Search bar to easily browse all fortunes -->
+                <div class="max-w-md mx-auto mb-4 sm:mb-5 relative">
+                    <input
+                        type="search"
+                        id="searchFortunesInput"
+                        placeholder="Search by category or keyword (e.g., coffee, love, 2027)..."
+                        class="w-full min-h-[46px] pl-4 pr-10 py-2.5 rounded-xl bg-white border border-gold/50 text-base sm:text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 transition shadow-sm"
+                    >
+                    <button
+                        type="button"
+                        id="clearSearchBtn"
+                        aria-label="Clear search"
+                        class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg text-stone-400 hover:text-burgundy hover:bg-cream items-center justify-center text-sm font-bold cursor-pointer"
+                    >
+                        ✕
+                    </button>
+                </div>
+                <p id="searchResultCount" class="hidden text-center text-xs font-medium text-stone-500 mb-3"></p>
+                <div id="allFortunesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="footerText" class="w-full py-5 sm:py-6 px-4 text-center text-xs text-stone-500 border-t border-gold/25 bg-cream/60">
+        Честита Нова Година 2027! • Share your luck with the team.
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Translations for all UI elements (EN, BG, FR)
+        const UI_TRANSLATIONS = {
+            en: {
+                pageTitle: "New Year's Banitsa Fortunes (Късмети) - 2027",
+                badge: "Bulgarian New Year Tradition • 2026 → 2027",
+                mainTitle: "New Year's Banitsa Fortunes",
+                subtitleHtml: 'Pick a slice of our virtual <span class="font-semibold text-burgundy">Banitsa</span> to uncover your lucky paper (<span class="italic font-serif text-burgundy">късмет</span>) for <strong>2027</strong>!',
+                nameLabel: "Your Name (Optional — for sharing)",
+                namePlaceholder: "e.g., Maria, Alex...",
+                svgAriaLabel: "Interactive Bulgarian Banitsa pastry wheel. Tap any slice to reveal your fortune.",
+                sliceAriaLabel: (n) => `Banitsa slice ${n}`,
+                wheelHint: "Tap any slice of the Banitsa or use the button below",
+                pickBtn: "Pick My Lucky Piece",
+                ownerDefault: "Your Lucky 2027 Fortune",
+                ownerNamed: (name) => `${name}'s Lucky 2027 Fortune`,
+                shareBtn: "Share",
+                copyBtn: "Copy to Share",
+                pickAgainBtn: "Pick Another",
+                copyFeedback: "Copied! Ready to paste in WhatsApp, Slack, or email.",
+                sharePrefixDefault: "My 2027 Banitsa Fortune",
+                sharePrefixNamed: (name) => `${name}'s 2027 Banitsa Fortune`,
+                shareTitle: "New Year's Banitsa Fortune 2027",
+                seeAll: (count) => `See All ${count} Fortunes`,
+                hideAll: (count) => `Hide All ${count} Fortunes`,
+                searchPlaceholder: "Search by category or keyword (e.g., coffee, love, 2027)...",
+                clearSearchAria: "Clear search",
+                noMatches: (query) => `No fortunes match "${query}".`,
+                resultCount: (shown, total) => `Showing ${shown} of ${total} fortunes`,
+                footer: "Честита Нова Година 2027! • Share your luck with friends and family."
+            },
+            bg: {
+                pageTitle: "Новогодишни късмети с баница - 2027",
+                badge: "Българска новогодишна традиция • 2026 → 2027",
+                mainTitle: "Новогодишни късмети с баница",
+                subtitleHtml: 'Избери парче от нашата виртуална <span class="font-semibold text-burgundy">баница</span>, за да изтеглиш своя <span class="italic font-serif text-burgundy">късмет</span> за <strong>2027</strong>!',
+                nameLabel: "Твоето име (по желание — за споделяне)",
+                namePlaceholder: "напр. Мария, Алекс...",
+                svgAriaLabel: "Интерактивна баница с късмети. Докосни парче, за да видиш своя късмет.",
+                sliceAriaLabel: (n) => `Парче баница ${n}`,
+                wheelHint: "Докосни парче от баницата или натисни бутона по-долу",
+                pickBtn: "Изтегли своя късмет",
+                ownerDefault: "Твоят късмет за 2027",
+                ownerNamed: (name) => `Късметът на ${name} за 2027`,
+                shareBtn: "Сподели",
+                copyBtn: "Копирай",
+                pickAgainBtn: "Изтегли друг",
+                copyFeedback: "Копирано! Готово за споделяне във Viber, WhatsApp или имейл.",
+                sharePrefixDefault: "Моят новогодишен късмет за 2027",
+                sharePrefixNamed: (name) => `Новогодишният късмет на ${name} за 2027`,
+                shareTitle: "Новогодишен късмет с баница 2027",
+                seeAll: (count) => `Виж всички ${count} късмета`,
+                hideAll: (count) => `Скрий всички ${count} късмета`,
+                searchPlaceholder: "Търси по тема или дума (напр. кафе, любов, 2027)...",
+                clearSearchAria: "Изчисти търсенето",
+                noMatches: (query) => `Няма намерени късмети за „${query}“.`,
+                resultCount: (shown, total) => `Показани ${shown} от ${total} късмета`,
+                footer: "Честита Нова Година 2027! • Сподели късмета си с близки и приятели."
+            },
+            fr: {
+                pageTitle: "Banitsa du Nouvel An — Porte-bonheur 2027",
+                badge: "Tradition bulgare du Nouvel An • 2026 → 2027",
+                mainTitle: "Banitsa du Nouvel An",
+                subtitleHtml: 'Choisissez une part de notre <span class="font-semibold text-burgundy">Banitsa</span> virtuelle pour découvrir votre vœu porte-bonheur (<span class="italic font-serif text-burgundy">късмет</span>) pour <strong>2027</strong> !',
+                nameLabel: "Votre prénom (Optionnel — pour partager)",
+                namePlaceholder: "ex. Marie, Alex...",
+                svgAriaLabel: "Banitsa bulgare interactive. Touchez une part pour révéler votre porte-bonheur.",
+                sliceAriaLabel: (n) => `Part de Banitsa ${n}`,
+                wheelHint: "Touchez une part de la Banitsa ou utilisez le bouton ci-dessous",
+                pickBtn: "Tirer ma part porte-bonheur",
+                ownerDefault: "Votre porte-bonheur 2027",
+                ownerNamed: (name) => `Le porte-bonheur 2027 de ${name}`,
+                shareBtn: "Partager",
+                copyBtn: "Copier",
+                pickAgainBtn: "Tirer une autre part",
+                copyFeedback: "Copié ! Prêt à coller sur WhatsApp, Slack ou par e-mail.",
+                sharePrefixDefault: "Mon porte-bonheur de Banitsa 2027",
+                sharePrefixNamed: (name) => `Le porte-bonheur de Banitsa 2027 de ${name}`,
+                shareTitle: "Banitsa du Nouvel An 2027",
+                seeAll: (count) => `Voir les ${count} porte-bonheur`,
+                hideAll: (count) => `Masquer les ${count} porte-bonheur`,
+                searchPlaceholder: "Rechercher par thème ou mot-clé (ex. café, amour, 2027)...",
+                clearSearchAria: "Effacer la recherche",
+                noMatches: (query) => `Aucun porte-bonheur ne correspond à « ${query} ».`,
+                resultCount: (shown, total) => `${shown} sur ${total} porte-bonheur affichés`,
+                footer: "Bonne Année 2027 ! (Честита Нова Година!) • Partagez votre chance."
+            }
+        };
+
+        // Complete list of 100 Bulgarian Banitsa fortunes in English, Bulgarian, and French
+        const FORTUNES = [
+            // --- Classic 35 (updated for 2026/2027) ---
+            {
+                emoji: "🎉",
+                en: { category: "Party", text: "It's your luck this year, lots of crazy parties and beer!" },
+                bg: { category: "Купон", text: "Късметът ти носи шумен купон — танци, наздравици и весел тон!" },
+                fr: { category: "Fête", text: "Cette année la chance est de la partie : des fêtes folles, des rires et des amis !" }
+            },
+            {
+                emoji: "🛠️",
+                en: { category: "Work", text: "Peacefully 2026 is going, but next year - lots of lawn mowing!" },
+                bg: { category: "Работа", text: "2026-а си отива спокойно, но през 2027-а ще поработиш достойно!" },
+                fr: { category: "Travail", text: "2026 s'achève en douceur, mais en 2027 place au labeur et aux grandes ardeurs !" }
+            },
+            {
+                emoji: "👶",
+                en: { category: "Baby", text: "There is no maybe, next year you are gonna have a baby!" },
+                bg: { category: "Бебе", text: "Щъркелът вече върти над дома ти — очаква те бебе и радост богата!" },
+                fr: { category: "Bébé", text: "Pas de doute, c'est assuré : un adorable bébé pourrait bientôt arriver !" }
+            },
+            {
+                emoji: "💰",
+                en: { category: "Money", text: "Honey, next year is gonna bring you lots of money!" },
+                bg: { category: "Пари", text: "Джобовете пълни, портфейлът тежи — 2027-а ти носи много пари!" },
+                fr: { category: "Argent", text: "Ton portefeuille va faire des envieux : en 2027, l'argent coulera à flots heureux !" }
+            },
+            {
+                emoji: "🚀",
+                en: { category: "Business", text: "It might be a crazy guess, but believe me, you are gonna start a new business!" },
+                bg: { category: "Бизнес", text: "Идея смела в главата блести — нов собствен бизнес ще стартираш ти!" },
+                fr: { category: "Entreprise", text: "Ose viser haut sans hésiter : une nouvelle entreprise, tu vas bientôt lancer !" }
+            },
+            {
+                emoji: "❤️",
+                en: { category: "Love", text: "Don't rely on help from above, you are gonna fall in love!" },
+                bg: { category: "Любов", text: "Сърцето ти в ритъм ще затупти — голяма любов те чака, помни!" },
+                fr: { category: "Amour", text: "Prépare ton cœur pour les beaux jours : en 2027, tu vas tomber fou d'amour !" }
+            },
+            {
+                emoji: "🤝",
+                en: { category: "Friendship", text: "Don't cry that this year ends, you are gonna get lots of new friends!" },
+                bg: { category: "Приятелство", text: "Старата година с усмивка изпрати — нови верни приятели ще срещнеш ти!" },
+                fr: { category: "Amitié", text: "Ne pleure pas l'année qui s'en va : plein de nouveaux amis t'attendent déjà !" }
+            },
+            {
+                emoji: "🍀",
+                en: { category: "Luck", text: "This year you were kinda stuck, but next one - lots of luck!" },
+                bg: { category: "Късмет", text: "Навсякъде, където стъпиш ти, голям късмет ще те следи!" },
+                fr: { category: "Chance", text: "Si cette année a manqué d'élan, en 2027 la chance t'attend à chaque tournant !" }
+            },
+            {
+                emoji: "🎟️",
+                en: { category: "Lottery", text: "Sit down so you don't fall, 'cause you are gonna win the Power Ball!" },
+                bg: { category: "Лотария", text: "Седни удобно, че може да припаднеш — джакпот от тотото ще ти се падне!" },
+                fr: { category: "Loterie", text: "Assieds-toi bien pour ne pas tomber : le gros lot à la loterie pourrait bien te sourire cette année !" }
+            },
+            {
+                emoji: "🏆",
+                en: { category: "Success", text: "In 2027 God bless, you are gonna have a huge success!" },
+                bg: { category: "Успех", text: "През 2027-а със замах и без грешка те чака голям и бляскав успех!" },
+                fr: { category: "Succès", text: "En 2027, rien ne te résistera : un immense succès au bout du chemin t'attendra !" }
+            },
+            {
+                emoji: "🌿",
+                en: { category: "Health", text: "You don't need wealth, you are gonna be in good health!" },
+                bg: { category: "Здраве", text: "Най-скъпото на света ти се пада — крепко здраве, сила и младост!" },
+                fr: { category: "Santé", text: "Plus précieux que l'or et les trésors : une santé de fer et un esprit en or !" }
+            },
+            {
+                emoji: "🚗",
+                en: { category: "New car", text: "Don't go to the bar, because you are gonna drive a new car!" },
+                bg: { category: "Нова кола", text: "Ключове блестящи в джоба дрънчат — нова кола ще караш по широкия път!" },
+                fr: { category: "Nouvelle voiture", text: "Attache ta ceinture pour l'aventure : cette année, tu roules en nouvelle voiture !" }
+            },
+            {
+                emoji: "🏡",
+                en: { category: "New house", text: "Happiness for you and your spouse, you are gonna have a new house!" },
+                bg: { category: "Нов дом", text: "Уют, топлина и широк простор — през 2027-а те чака нов дом!" },
+                fr: { category: "Nouvelle maison", text: "Bonheur et chaleur à l'horizon : tu vas bientôt emménager dans une nouvelle maison !" }
+            },
+            {
+                emoji: "💼",
+                en: { category: "New job", text: "You will have an opportunity to grab - you are gonna get a new job!" },
+                bg: { category: "Нова работа", text: "Шанс чудесен пред теб ще се яви — нова работа мечтана ще намериш ти!" },
+                fr: { category: "Nouveau travail", text: "Une belle occasion va se présenter : un tout nouveau travail t'attend cette année !" }
+            },
+            {
+                emoji: "💍",
+                en: { category: "Marriage", text: "More suitcases to carry, you are gonna get married!" },
+                bg: { category: "Сватба", text: "Камбани звънят и шампанско се лее — скоро на твоята сватба ще пеем!" },
+                fr: { category: "Mariage", text: "Prépare les fleurs et le beau voyage : les cloches sonnent, c'est l'année du mariage !" }
+            },
+            {
+                emoji: "✈️",
+                en: { category: "Travel abroad", text: "It's true, there is no fraud! You are gonna travel abroad!" },
+                bg: { category: "Пътуване в чужбина", text: "Паспортът ти вече няма търпение — чака те пътуване в чужбина и приключение!" },
+                fr: { category: "Voyage à l'étranger", text: "Prépare ton passeport et tes valises légères : de superbes voyages à l'étranger t'éclairent !" }
+            },
+            {
+                emoji: "🛋️",
+                en: { category: "Laziness", text: "Your friends are gonna work like crazy, but you can afford to be lazy!" },
+                bg: { category: "Мързел", text: "Докато всички тичат напред-назад, ти ще си почиваш в пълен рахат!" },
+                fr: { category: "Farniente", text: "Pendant que les autres courent dans tous les sens, toi tu profites d'un délicieux farniente !" }
+            },
+            {
+                emoji: "📈",
+                en: { category: "Promotion", text: "In your job a lot of motion - you are gonna get a big promotion!" },
+                bg: { category: "Повишение", text: "Усилията твои носят признание — чака те заслужено повишение!" },
+                fr: { category: "Promotion", text: "Ton talent brille et fait sensation : prépare-toi pour une belle promotion !" }
+            },
+            {
+                emoji: "🧸",
+                en: { category: "New Toys", text: "It doesn't matter for girls or for boys, this year you are getting a lot of new toys!" },
+                bg: { category: "Нови играчки", text: "Малки или големи, радостта е в джоба — много нови играчки и джаджи ще те радват!" },
+                fr: { category: "Nouveaux jouets", text: "Pour les petits comme pour les grands : plein de nouveaux jouets et gadgets t'attendent !" }
+            },
+            {
+                emoji: "🐾",
+                en: { category: "New Pet", text: "You can bet, you are getting a new pet!" },
+                bg: { category: "Домашен любимец", text: "Лапички, мъркане или весел лай — нов домашен любимец ще радва твоя край!" },
+                fr: { category: "Nouvel animal", text: "Tu peux parier, c'est certain : un nouveau compagnon à pattes croisera ton chemin !" }
+            },
+            {
+                emoji: "🏖️",
+                en: { category: "Vacation", text: "Better head to the airport or the train station, because you are going to go on vacation!" },
+                bg: { category: "Ваканция", text: "Море или планина — стягай багажа, очаква те дълга ваканция на плажа!" },
+                fr: { category: "Vacances", text: "Cap sur la gare ou l'aéroport sans tarder : de merveilleuses vacances vont te ressourcer !" }
+            },
+            {
+                emoji: "🧶",
+                en: { category: "Hobby", text: "Expect to spend a lot of money, you are going to have a new hobby!" },
+                bg: { category: "Ново хоби", text: "Вдъхновение ново ще те завладее — страстно хоби сърцето ти ще сгрее!" },
+                fr: { category: "Nouveau passe-temps", text: "Une nouvelle passion va t'emporter : un super passe-temps va illuminer tes journées !" }
+            },
+            {
+                emoji: "📚",
+                en: { category: "Homework", text: "Don't go berserk, but your luck is to get a lot of homework!" },
+                bg: { category: "Домашни", text: "Не се мръщи и молива хвани — много задачи и домашни те чакат, но ще се справиш ти!" },
+                fr: { category: "Devoirs", text: "Ne perds pas courage et reste concentré : pas mal de devoirs t'attendent cette année !" }
+            },
+            {
+                emoji: "🎓",
+                en: { category: "Education", text: "It is your future's foundation, you are getting a new education!" },
+                bg: { category: "Образование", text: "Знанието е сила и светъл път — ново образование и диплома те зоват!" },
+                fr: { category: "Études", text: "C'est la clé d'un avenir brillant : de nouvelles études et savoirs t'attendent !" }
+            },
+            {
+                emoji: "🎮",
+                en: { category: "Video Game", text: "What's the score that you aim? You are getting a new video game!" },
+                bg: { category: "Видеоигра", text: "Джойстика грабвай, рекорда счупи — нова страхотна видеоигра ще получиш ти!" },
+                fr: { category: "Jeu vidéo", text: "Prêt à battre tous les records ? Un nouveau jeu vidéo va devenir ton trésor !" }
+            },
+            {
+                emoji: "💻",
+                en: { category: "Computer", text: "You won't need a tutor, you are getting a new computer!" },
+                bg: { category: "Нов компютър", text: "Бърз като светкавица и супер модерен — нов компютър те чака, верен!" },
+                fr: { category: "Nouvel ordinateur", text: "Rapide, puissant et à la hauteur : cette année, tu auras un nouvel ordinateur !" }
+            },
+            {
+                emoji: "🎯",
+                en: { category: "Goal", text: "Don't take it slow, you will accomplish a long term goal!" },
+                bg: { category: "Голяма цел", text: "Смело напред и без да спираш — дългогодишна своя цел ще реализираш!" },
+                fr: { category: "Objectif", text: "Ne lâche rien, garde le cap et l'élan : tu vas atteindre un grand objectif tant espéré !" }
+            },
+            {
+                emoji: "🔥",
+                en: { category: "Ambition", text: "Believe that things will come into fruition, you will be filled with ambition!" },
+                bg: { category: "Амбиция", text: "Пламък в очите и силен стремеж — 2027-а те зарежда с амбиция и кураж!" },
+                fr: { category: "Ambition", text: "Crois en tes rêves avec passion : 2027 t'emplit d'énergie et d'ambition !" }
+            },
+            {
+                emoji: "✨",
+                en: { category: "Expression", text: "Take some time to review, go out and try something new!" },
+                bg: { category: "Ново начало", text: "Излез от рутината, смело опитай — нещо съвсем ново ще те очарова!" },
+                fr: { category: "Nouveauté", text: "Prends le temps d'explorer et d'oser : quelque chose de tout nouveau va t'émerveiller !" }
+            },
+            {
+                emoji: "🌱",
+                en: { category: "Growth", text: "Follow the ebbs and flows, and let yourself grow!" },
+                bg: { category: "Развитие", text: "Като пролетно клонче нагоре растат мечтите — чака те личностно развитие и нови висоти!" },
+                fr: { category: "Épanouissement", text: "Suis le courant avec sérénité : 2027 est l'année pour grandir et t'épanouir en beauté !" }
+            },
+            {
+                emoji: "🎨",
+                en: { category: "Art", text: "Get ready for a new start, you're going to do a lot of art!" },
+                bg: { category: "Изкуство", text: "Бои, музика и вдъхновение чисто — 2027-а ще бъде изпълнена с изкуство!" },
+                fr: { category: "Art", text: "Sors tes pinceaux et laisse parler ton cœur : l'art et la créativité feront ton bonheur !" }
+            },
+            {
+                emoji: "🔬",
+                en: { category: "STEM", text: "Don't follow the mayhem, you're going to get into STEM!" },
+                bg: { category: "Наука и технологии", text: "Формули, код и открития смели — науката и технологиите ще бъдат твои цели!" },
+                fr: { category: "Sciences & Tech", text: "Curiosité, logique et découvertes à la clé : les sciences et la tech vont te passionner !" }
+            },
+            {
+                emoji: "🍿",
+                en: { category: "Shows", text: "Sometimes life blows, so let yourself get into more shows!" },
+                bg: { category: "Сериали и кино", text: "Пуканките готови, одеялото меко — най-добрите филми и сериали те чакат вечер!" },
+                fr: { category: "Séries & Ciné", text: "Prépare le pop-corn et installe-toi bien : de super séries et films égayeront tes soirées !" }
+            },
+            {
+                emoji: "💪",
+                en: { category: "Strength", text: "It might take long, but you're going to get strong!" },
+                bg: { category: "Сила", text: "С постоянство и воля ден след ден — ще станеш по-силен, здрав и кален!" },
+                fr: { category: "Force", text: "Un pas après l'autre, avec détermination : tu vas devenir plus fort que jamais !" }
+            },
+            {
+                emoji: "🍳",
+                en: { category: "Cooking", text: "Get your head out of that book, you're going to learn how to cook!" },
+                bg: { category: "Готвене", text: "Престилката слагай и тигана загрей — ще станеш истински кулинарен чародей!" },
+                fr: { category: "Cuisine", text: "Enfile ton tablier et laisse parler tes envies : tu vas devenir un vrai chef en cuisine !" }
+            },
+            // --- New 35 (2027 Traditional Bulgarian & Office-Friendly) ---
+            {
+                emoji: "📥",
+                en: { category: "Inbox Zero", text: "You won't need to be a superhero—in 2027, your inbox hits zero!" },
+                bg: { category: "Празна поща", text: "Без суперсили, а само с лекота — през 2027-а пощата ти стига до нула!" },
+                fr: { category: "Boîte mail vide", text: "Pas besoin d'être un super-héros : en 2027, ta boîte mail passe enfin à zéro !" }
+            },
+            {
+                emoji: "⏱️",
+                en: { category: "Short Meetings", text: "Good news in the office, no more greeting—your 2027 is full of short meetings!" },
+                bg: { category: "Кратки срещи", text: "Чудо в офиса — всички са точни и ясни! През 2027-а срещите ти ще са кратки и прекрасни!" },
+                fr: { category: "Réunions courtes", text: "Bonne nouvelle au bureau, fini les longs discours : en 2027, toutes tes réunions seront courtes !" }
+            },
+            {
+                emoji: "☕",
+                en: { category: "Free Coffee", text: "No need to buy a pricey toffee, 2027 brings you free, great coffee!" },
+                bg: { category: "Безплатно кафе", text: "Ароматно, топло и точно по вкус — 2027-а ти носи страхотно безплатно кафе!" },
+                fr: { category: "Café gratuit", text: "Chaud, savoureux et parfait dès le matin : en 2027, du bon café gratuit t'attend en chemin !" }
+            },
+            {
+                emoji: "🧖",
+                en: { category: "Spa & Rest", text: "Indulge in spa luxury, let your spirit soar—2027 is for resting more!" },
+                bg: { category: "Спа и почивка", text: "Сауна, масаж и пълен релакс — през 2027-а почивката е на преден план!" },
+                fr: { category: "Spa & Détente", text: "Offre-toi le luxe d'un moment de calme : en 2027, place au spa et au repos de l'âme !" }
+            },
+            {
+                emoji: "💡",
+                en: { category: "Big Idea", text: "You have a spark that's ready to ignite—in 2027, your big idea takes flight!" },
+                bg: { category: "Голяма идея", text: "Искра гениална в теб ще пламне — през 2027-а голямата ти идея ще полети!" },
+                fr: { category: "Grande idée", text: "Une étincelle brillante est prête à jaillir : en 2027, ta grande idée va enfin s'épanouir !" }
+            },
+            {
+                emoji: "💎",
+                en: { category: "Engagement", text: "Listen close, hear the wedding bell sing—in 2027, you might get a shiny ring!" },
+                bg: { category: "Годеж", text: "Заслушай се тихо, сърцето шепти — през 2027-а блестящ пръстен може да заблести!" },
+                fr: { category: "Fiançailles", text: "Tends l'oreille à la douce mélodie : en 2027, une bague étincelante pourrait illuminer ta vie !" }
+            },
+            {
+                emoji: "🏙️",
+                en: { category: "Relocation", text: "Pack a box and find a new view—a brand-new city is waiting for you!" },
+                bg: { category: "Нов град", text: "Стягай куфарите за нова гледка — съвсем нов град те очаква напред!" },
+                fr: { category: "Déménagement", text: "Fais tes cartons pour un nouvel horizon : une toute nouvelle ville t'appelle par ton nom !" }
+            },
+            {
+                emoji: "😴",
+                en: { category: "Sweet Dreams", text: "No more tossing through the night—in 2027, you'll sleep just right!" },
+                bg: { category: "Сладки сънища", text: "Край на безсънните нощи — през 2027-а ще спиш дълбоко, спокойно и сладко!" },
+                fr: { category: "Doux rêves", text: "Fini les nuits agitées à compter les moutons : en 2027, ton sommeil sera doux et profond !" }
+            },
+            {
+                emoji: "🧦",
+                en: { category: "WFH Comfort", text: "No traffic jams to start your day—pajamas and slippers are here to stay!" },
+                bg: { category: "Уют от вкъщи", text: "Без задръствания в ранни зори — работа по пижама и пантофи те радва и днес!" },
+                fr: { category: "Télétravail cosy", text: "Zéro bouchon pour commencer la journée : pyjama et chaussons doux vont régner !" }
+            },
+            {
+                emoji: "🍪",
+                en: { category: "Office Snacks", text: "Say goodbye to afternoon slumps—the office kitchen has snacks in clumps!" },
+                bg: { category: "Вкусни закуски", text: "Сбогом на следобедната умора — кухнята винаги ще е пълна с вкусни лакомства!" },
+                fr: { category: "Gourmandises", text: "Adieu les petits creux de l'après-midi : la cuisine du bureau regorge de biscuits exquis !" }
+            },
+            {
+                emoji: "📶",
+                en: { category: "Good Wi-Fi", text: "No more freezing on a video call—your Wi-Fi signal will stand up tall!" },
+                bg: { category: "Перфектен Wi-Fi", text: "Никога вече замръзнал екран — твоят Wi-Fi сигнал ще е силен и непоклатим!" },
+                fr: { category: "Wi-Fi parfait", text: "Plus jamais figé en visioconférence : ton Wi-Fi aura une vitesse d'excellence !" }
+            },
+            {
+                emoji: "🌅",
+                en: { category: "Early Finish", text: "Close your laptop before the sun sets—2027 has no overtime regrets!" },
+                bg: { category: "Край навреме", text: "Затваряш лаптопа преди залеза — през 2027-а забравяш за извънредния труд!" },
+                fr: { category: "Finir tôt", text: "Ferme ton ordinateur avant le coucher du soleil : en 2027, zéro heure sup, que des merveilles !" }
+            },
+            {
+                emoji: "🗣️",
+                en: { category: "New Language", text: "Start practicing 'hola', 'bonjour', or 'zdravey'—a brand new language is coming your way!" },
+                bg: { category: "Нов език", text: "Упражнявай „hola“, „bonjour“ и „hello“ — съвсем нов език ще проговориш леко!" },
+                fr: { category: "Nouvelle langue", text: "Répète déjà « hola », « zdravey » ou « hello » : une toute nouvelle langue te fera dire bravo !" }
+            },
+            {
+                emoji: "🎸",
+                en: { category: "Music & Concerts", text: "Turn up the volume and grab a ticket—live music in 2027 will be the absolute cricket!" },
+                bg: { category: "Музика и концерти", text: "Усили звука и вземи билет — 2027-а ти носи незабравими концерти на живо!" },
+                fr: { category: "Musique & Concerts", text: "Monte le son et prends tes billets : des concerts mémorables vont te faire vibrer !" }
+            },
+            {
+                emoji: "🪴",
+                en: { category: "Garden & Plants", text: "Every cactus and fern will thrive—your green thumb in 2027 is truly alive!" },
+                bg: { category: "Градина и цветя", text: "Всяко цвете и кактус ще разцъфти — зелената ти ръка ще прави чудеса!" },
+                fr: { category: "Jardin & Plantes", text: "Cactus, fougères et fleurs vont prospérer : en 2027, tu auras la main verte à souhait !" }
+            },
+            {
+                emoji: "💇",
+                en: { category: "Great Hair", text: "Mirror, mirror, on the wall—good hair days are yours all through 2027, all!" },
+                bg: { category: "Перфектна прическа", text: "Огледалце, огледалце — през цялата 2027-а прическата ти ще е безупречна!" },
+                fr: { category: "Coiffure parfaite", text: "Miroir, mon beau miroir : toute l'année 2027, ta coiffure sera au sommet de sa gloire !" }
+            },
+            {
+                emoji: "📖",
+                en: { category: "Reading", text: "Curl up cozy with a cup of tea—your 2027 reading list will set you free!" },
+                bg: { category: "Четене", text: "С чаша чай и книга в ръка — 2027-а ти носи истории, които спират дъха!" },
+                fr: { category: "Lecture", text: "Blotti au chaud avec une tasse de thé : tes lectures de 2027 vont te faire voyager !" }
+            },
+            {
+                emoji: "💃",
+                en: { category: "Dancing", text: "Forget the stress and kick off your shoes—2027 is made for dancing away the blues!" },
+                bg: { category: "Танци", text: "Забрави тревогите и стъпи на дансинга — 2027-а е създадена за танци до зори!" },
+                fr: { category: "Danse", text: "Oublie le stress et laisse-toi porter par le rythme : en 2027, tu danses jusqu'au bout de la nuit !" }
+            },
+            {
+                emoji: "🥐",
+                en: { category: "Baking", text: "Flour on your apron, joy in the air—sweet treats you bake will win praise everywhere!" },
+                bg: { category: "Печива", text: "Брашно по престилката и аромат на уют — твоите печива и баници ще събират аплодисменти!" },
+                fr: { category: "Pâtisserie", text: "De la farine sur le tablier et du bonheur dans l'air : tes douceurs maison feront un tabac !" }
+            },
+            {
+                emoji: "🗺️",
+                en: { category: "Road Trip", text: "Fill up the tank and queue the playlist—2027 road trips are not to be missed!" },
+                bg: { category: "Пътешествие с кола", text: "Пълен резервоар и любимата музика — чакат те незабравими пътешествия по пътя!" },
+                fr: { category: "Road Trip", text: "Fais le plein et lance la playlist idéale : les road trips de 2027 seront phénoménaux !" }
+            },
+            {
+                emoji: "📸",
+                en: { category: "Photography", text: "Focus the lens and capture the light—your photos in 2027 will look just right!" },
+                bg: { category: "Фотография", text: "Улови светлината и мига — снимките ти през 2027-а ще са истински шедьоври!" },
+                fr: { category: "Photographie", text: "Ajuste l'objectif et capte la lumière : tes photos de 2027 seront dignes d'un chef-d'œuvre !" }
+            },
+            {
+                emoji: "🤲",
+                en: { category: "Volunteering", text: "A helping hand and a heart so true—kindness in 2027 comes right back to you!" },
+                bg: { category: "Доброта", text: "Подадена ръка и сърце от злато — доброто, което правиш, се връща стократно!" },
+                fr: { category: "Générosité", text: "Une main tendue et un cœur sincère : toute la bonté que tu offres te reviendra multipliée !" }
+            },
+            {
+                emoji: "🎤",
+                en: { category: "Public Speaking", text: "Step to the mic without any fear—your voice in 2027 will be loud and clear!" },
+                bg: { category: "Смела реч", text: "Излез пред микрофона без никакъв страх — през 2027-а гласът ти ще звучи уверен и ясен!" },
+                fr: { category: "Prise de parole", text: "Prends le micro sans la moindre crainte : en 2027, ta voix portera loin et clair !" }
+            },
+            {
+                emoji: "💸",
+                en: { category: "Side Hustle", text: "A clever spark on a quiet weekend—turns into extra cash you'll happily spend!" },
+                bg: { category: "Допълнителен доход", text: "Хитър проект през уикенда ще се превърне в приятни допълнителни приходи!" },
+                fr: { category: "Projet bonus", text: "Une idée futée née un week-end tranquille se transforme en joli revenu supplémentaire !" }
+            },
+            {
+                emoji: "⚡",
+                en: { category: "Tech Upgrade", text: "No spinning wheel, no lagging screen—your 2027 tech runs fast and clean!" },
+                bg: { category: "Технологичен скок", text: "Без забиване и бавно зареждане — техниката ти през 2027-а ще лети!" },
+                fr: { category: "Mise à niveau tech", text: "Zéro bug, zéro écran qui rame : en 2027, toute ta tech tourne comme une flamme !" }
+            },
+            {
+                emoji: "🧘",
+                en: { category: "Mindfulness", text: "Take a deep breath and let worries drift past—peace of mind in 2027 is built to last!" },
+                bg: { category: "Спокойствие", text: "Поеми дълбоко въздух и пусни тревогите — вътрешният мир ще те води цяла година!" },
+                fr: { category: "Sérénité", text: "Respire à fond et laisse les soucis s'envoler : la paix intérieure t'accompagne toute l'année !" }
+            },
+            {
+                emoji: "🍽️",
+                en: { category: "Dinner Parties", text: "Laughter around a table full of cheer—you're hosting the best dinners of the year!" },
+                bg: { category: "Весели вечери", text: "Смях около богата трапеза — ще бъдеш домакин на най-хубавите вечери на годината!" },
+                fr: { category: "Dîners entre amis", text: "Rires chaleureux autour d'une belle table : tu organises les meilleurs dîners de l'année !" }
+            },
+            {
+                emoji: "🥇",
+                en: { category: "Sports Victory", text: "Whether playing or cheering from the stand—2027 victories will be simply grand!" },
+                bg: { category: "Спортна победа", text: "На терена или на трибуните — през 2027-а ще празнуваш големи победи!" },
+                fr: { category: "Victoire sportive", text: "Sur le terrain ou dans les tribunes : les victoires de 2027 seront tout simplement grandioses !" }
+            },
+            {
+                emoji: "👗",
+                en: { category: "Fashion Upgrade", text: "Step out in style and turn every head—your 2027 wardrobe is miles ahead!" },
+                bg: { category: "Нов стил", text: "Стъпваш със стил и събираш погледи — гардеробът ти през 2027-а е на върха!" },
+                fr: { category: "Style au sommet", text: "Avance avec élégance et fais tourner les têtes : ta garde-robe 2027 sera au top !" }
+            },
+            {
+                emoji: "💵",
+                en: { category: "Lucky Find", text: "Check your coat pockets and between the couch seat—a forgotten bill makes your day feel sweet!" },
+                bg: { category: "Щастлива находка", text: "Провери джобовете на палтото — забравена банкнота ще усмихне деня ти!" },
+                fr: { category: "Trouvaille chanceuse", text: "Fouille tes poches de manteau et le canapé : un billet oublié viendra illuminer ta journée !" }
+            },
+            {
+                emoji: "🤗",
+                en: { category: "Networking", text: "A quick hello at a coffee stand—leads to the coolest connection you never planned!" },
+                bg: { category: "Нови контакти", text: "Едно случайно „здравей“ на кафе ще се превърне в най-страхотното запознанство!" },
+                fr: { category: "Rencontres", text: "Un simple bonjour autour d'un café mène à la plus belle rencontre inattendue de l'année !" }
+            },
+            {
+                emoji: "👏",
+                en: { category: "Praise & Recognition", text: "Your hard work shines, it's plain to see—big applause in 2027 is guaranteed!" },
+                bg: { category: "Признание", text: "Трудът ти блести и всички го виждат — през 2027-а те чакат заслужени аплодисменти!" },
+                fr: { category: "Reconnaissance", text: "Ton travail brille et se remarque : en 2027, de grands applaudissements sont garantis !" }
+            },
+            {
+                emoji: "🥂",
+                en: { category: "Weekend Vibes", text: "Every Friday feels like a mini-retreat—your 2027 weekends will be extra sweet!" },
+                bg: { category: "Уикенд настроение", text: "Всеки петък носи усещане за празник — уикендите ти през 2027-а ще са истински сладки!" },
+                fr: { category: "Doux week-ends", text: "Chaque vendredi a un goût d'évasion : tes week-ends de 2027 seront pleins de douceur !" }
+            },
+            {
+                emoji: "👨‍👩‍👧‍👦",
+                en: { category: "Family Joy", text: "Warm hugs, old stories, and smiles that stay—family joy lights up your 2027 way!" },
+                bg: { category: "Семейна радост", text: "Топли прегръдки, спомени и усмивки — семейната радост ще озарява цялата ти 2027-а!" },
+                fr: { category: "Bonheur en famille", text: "Câlins chaleureux, beaux souvenirs et sourires : la joie en famille illumine ton année 2027 !" }
+            },
+            {
+                emoji: "🪄",
+                en: { category: "Pure Serendipity", text: "You won't need a map or a master plan—the best surprises arrive just because they can!" },
+                bg: { category: "Щастлива случайност", text: "Без карта и без сложен план — най-хубавите изненади идват точно когато не ги очакваш!" },
+                fr: { category: "Belle surprise", text: "Pas besoin de carte ni de grand plan : les plus belles surprises arrivent tout simplement !" }
+            },
+            // --- Bonus 30 Wishes (bringing total to 100) ---
+            {
+                emoji: "🪙",
+                en: { category: "The Lucky Coin", text: "You found the hidden coin inside the pie—wealth and abundance will reach the sky!" },
+                bg: { category: "Парата", text: "Падна ти се парата от баницата — богатство, берекет и пълна каса цяла година!" },
+                fr: { category: "La pièce porte-bonheur", text: "Tu as trouvé la pièce cachée dans la Banitsa : abondance et prospérité sont à toi !" }
+            },
+            {
+                emoji: "🏔️",
+                en: { category: "Mountain Escape", text: "Fresh pine air and trails up high—mountain adventures will make your spirits fly!" },
+                bg: { category: "Планинско приключение", text: "Чист въздух, върхове и пътеки — планината ще те зарежда със сила и радост!" },
+                fr: { category: "Évasion en montagne", text: "Air pur des sommets et sentiers grandioses : la montagne t'offre des moments radieux !" }
+            },
+            {
+                emoji: "🌊",
+                en: { category: "Sunny Shores", text: "Warm golden sand and salty breeze—your 2027 brings seaside days with ease!" },
+                bg: { category: "Морски бриз", text: "Топъл пясък, шум на вълни и слънце — морето те зове за безгрижни дни!" },
+                fr: { category: "Rivages ensoleillés", text: "Sable doré et brise marine : 2027 t'apporte des journées de plage divines !" }
+            },
+            {
+                emoji: "🍰",
+                en: { category: "Sweet Moments", text: "Life serves you dessert first this year—sweet treats and sweeter moments are near!" },
+                bg: { category: "Сладки мигове", text: "Животът ти поднася най-сладкото парче — радост и вкусни изкушения те чакат!" },
+                fr: { category: "Douceurs de la vie", text: "Cette année, la vie commence par le dessert : mille douceurs et petits bonheurs s'offrent à toi !" }
+            },
+            {
+                emoji: "🚦",
+                en: { category: "All Green Lights", text: "No red lights, no endless queues—every road in 2027 clears right for you!" },
+                bg: { category: "Зелена вълна", text: "Нито едно задръстване, нито една опашка — през 2027-а навсякъде си на зелена вълна!" },
+                fr: { category: "Feux verts partout", text: "Zéro bouchon, zéro file d'attente : en 2027, tous les feux passent au vert sur ta route !" }
+            },
+            {
+                emoji: "🌌",
+                en: { category: "Starry Nights", text: "Look up at the midnight sky—a shooting star brings a wish you'll live by!" },
+                bg: { category: "Звездни нощи", text: "Погледни към нощното небе — падаща звезда ще сбъдне най-съкровеното ти желание!" },
+                fr: { category: "Nuits étoilées", text: "Lève les yeux vers le ciel d'été : une étoile filante vient exaucer ton vœu le plus cher !" }
+            },
+            {
+                emoji: "😂",
+                en: { category: "Endless Laughter", text: "Belly laughs until your cheeks are sore—2027 brings joy and humor galore!" },
+                bg: { category: "Смях до сълзи", text: "Искрен смях и весела компания — 2027-а ще е пълна с поводи за усмивки!" },
+                fr: { category: "Fous rires", text: "Des fous rires à n'en plus finir : la bonne humeur va illuminer toute ton année 2027 !" }
+            },
+            {
+                emoji: "🪂",
+                en: { category: "Bold Leap", text: "Take the leap you've dreamed of for so long—in 2027, your courage makes you strong!" },
+                bg: { category: "Смела крачка", text: "Направи крачката, за която отдавна мечтаеш — смелостта ти ще отвори златни врати!" },
+                fr: { category: "Grand saut", text: "Ose enfin faire le pas dont tu rêves : en 2027, ton audace sera récompensée !" }
+            },
+            {
+                emoji: "🕯️",
+                en: { category: "Warm & Cozy", text: "Soft blankets, warm lights, and peace inside—your home is a haven of joy and pride!" },
+                bg: { category: "Топъл уют", text: "Топлина, хармония и светлина — домът ти ще бъде оазис на спокойствие и обич!" },
+                fr: { category: "Cocooning parfait", text: "Bougies douces, plaid chaud et sérénité : ton chez-toi sera un véritable nid de bonheur !" }
+            },
+            {
+                emoji: "🍷",
+                en: { category: "Fine Wine & Toasts", text: "Raise your glass to memories yet untold—2027 is rich, warm, and golden-bold!" },
+                bg: { category: "Наздраве!", text: "Вдигни чаша за незабравими мигове — хубаво вино и искрени наздравици те чакат!" },
+                fr: { category: "Bons crus & Toasts", text: "Lève ton verre aux plus beaux souvenirs à venir : 2027 aura le goût des grands millésimes !" }
+            },
+            {
+                emoji: "✍️",
+                en: { category: "Creative Flow", text: "Words, sketches, and melodies pour free—2027 unlocks your creativity!" },
+                bg: { category: "Творчески полет", text: "Вдъхновението ще те намира навсякъде — предстои ти година, пълна с творчески идеи!" },
+                fr: { category: "Élan créatif", text: "Mots, croquis et mélodies coulent de source : en 2027, ta créativité ne connaît aucune limite !" }
+            },
+            {
+                emoji: "🎪",
+                en: { category: "Festival Magic", text: "Lights, laughter, and magic in the air—the best celebrations will find you there!" },
+                bg: { category: "Фестивална магия", text: "Светлини, музика и празнична еуфория — очакват те най-яките фестивали и събития!" },
+                fr: { category: "Magie des festivals", text: "Lumières, musique et ambiance électrique : tu seras au cœur des plus belles fêtes de l'année !" }
+            },
+            {
+                emoji: "☀️",
+                en: { category: "Sunny Days", text: "Rain clouds scatter wherever you go—2027 brings sunshine and a golden glow!" },
+                bg: { category: "Слънчеви дни", text: "Облаците се разпръскват пред теб — 2027-а ти носи слънчево време и светли дни!" },
+                fr: { category: "Soleil radieux", text: "Les nuages s'effacent sur ton passage : 2027 t'offre du soleil dans le ciel et dans le cœur !" }
+            },
+            {
+                emoji: "🚲",
+                en: { category: "Breezy Rides", text: "Wind in your hair and pedals spinning fast—joyful rides make every weekend a blast!" },
+                bg: { category: "Вятър в косите", text: "Разходки на две колела и свобода — нови маршрути и приятни емоции те чакат!" },
+                fr: { category: "Balades à vélo", text: "Le vent dans les cheveux et l'esprit léger : de superbes balades rythmeront tes week-ends !" }
+            },
+            {
+                emoji: "🍜",
+                en: { category: "Foodie Adventures", text: "New flavors, hidden bistros, and dishes divine—every meal in 2027 will feel sublime!" },
+                bg: { category: "Гурме открития", text: "Нови вкусове, уютни ресторанти и вкусни специалитети — очаква те кулинарно пътешествие!" },
+                fr: { category: "Découvertes gourmandes", text: "Saveurs nouvelles et bonnes adresses secrètes : chaque repas en 2027 sera un vrai festin !" }
+            },
+            {
+                emoji: "🦉",
+                en: { category: "Wisdom & Clarity", text: "When choices arise, the right path shines bright—your intuition in 2027 is spot-on right!" },
+                bg: { category: "Мъдрост и яснота", text: "Във всеки важен избор интуицията ти ще те води безпогрешно по правилния път!" },
+                fr: { category: "Sagesse & Clarté", text: "Face aux grands choix, le bon chemin s'éclaire : ton intuition sera ton meilleur guide en 2027 !" }
+            },
+            {
+                emoji: "🎁",
+                en: { category: "Surprise Gift", text: "A bow, a box, or a thoughtful sign—a wonderful surprise is right in line!" },
+                bg: { category: "Неочакван подарък", text: "Изненада с панделка или жест от сърце — скоро ще получиш подарък, който ще те очарова!" },
+                fr: { category: "Cadeau surprise", text: "Un joli paquet ou une douce attention : un merveilleux cadeau inattendu arrive bientôt !" }
+            },
+            {
+                emoji: "🏃",
+                en: { category: "Personal Best", text: "Lace up your sneakers and hit your stride—you'll smash a personal record with pride!" },
+                bg: { category: "Личен рекорд", text: "Обувай маратонките с усмивка — през 2027-а ще подобриш свой личен рекорд!" },
+                fr: { category: "Record personnel", text: "Enfile tes baskets et prends ton élan : tu vas battre un record personnel avec fierté !" }
+            },
+            {
+                emoji: "🫂",
+                en: { category: "Joyful Reunion", text: "A familiar voice and a hug so tight—an old friend returns to make your year bright!" },
+                bg: { category: "Среща със стар приятел", text: "Топла прегръдка и разговори до късно — неочаквана среща със стар приятел ще сгрее душата ти!" },
+                fr: { category: "Belles retrouvailles", text: "Une voix familière et une grande accolade : de joyeuses retrouvailles illumineront ton année !" }
+            },
+            {
+                emoji: "🏦",
+                en: { category: "Smart Savings", text: "Your savings grow while you rest at night—2027 keeps your finances shining bright!" },
+                bg: { category: "Пълна касичка", text: "Спестяванията ти растат стабилно — 2027-а ти носи финансова сигурност и спокойствие!" },
+                fr: { category: "Épargne florissante", text: "Tes économies poussent en toute tranquillité : en 2027, tes finances brillent de santé !" }
+            },
+            {
+                emoji: "♟️",
+                en: { category: "Game Night Champ", text: "Roll the dice and play your card—game night victory won't be hard!" },
+                bg: { category: "Шампион на игрите", text: "Хвърляй заровете смело — през 2027-а ти си непобедимият шампион на настолните игри!" },
+                fr: { category: "Champion des jeux", text: "Lance les dés et joue ta meilleure carte : tu vas régner sur toutes les soirées jeux !" }
+            },
+            {
+                emoji: "🏝️",
+                en: { category: "Island Getaway", text: "Turquoise water and a hammock sway—a dreamy island trip is on its way!" },
+                bg: { category: "Островна мечта", text: "Тюркоазени води и палми — мечтано пътуване до слънчев остров е по-близо, отколкото мислиш!" },
+                fr: { category: "Escapade sur une île", text: "Eau turquoise et hamac au soleil : une escapade insulaire de rêve se profile à l'horizon !" }
+            },
+            {
+                emoji: "💌",
+                en: { category: "Great News", text: "One ping on your phone will make you cheer—the best message you've waited to hear!" },
+                bg: { category: "Добра вест", text: "Едно съобщение ще озари деня ти — очаква те прекрасна новина, която чакаш отдавна!" },
+                fr: { category: "Bonne nouvelle", text: "Une notification va te faire sauter de joie : la belle nouvelle tant attendue arrive enfin !" }
+            },
+            {
+                emoji: "🦁",
+                en: { category: "Roaring Confidence", text: "Walk tall and believe in all you do—2027 rewards the boldest version of you!" },
+                bg: { category: "Увереност", text: "Върви с вдигната глава и вярвай в себе си — увереността ти ще покори всеки връх!" },
+                fr: { category: "Confiance rayonnante", text: "Avance la tête haute et crois en toi : 2027 célèbre la version la plus assurée de toi-même !" }
+            },
+            {
+                emoji: "🎹",
+                en: { category: "New Rhythm", text: "Whether humming a tune or learning to play—music brings magic to your 2027 day!" },
+                bg: { category: "Музикална хармония", text: "Нов инструмент или любими мелодии — музиката ще носи хармония в дните ти!" },
+                fr: { category: "Belle harmonie", text: "Une nouvelle mélodie ou un instrument apprivoisé : la musique enchante ton année 2027 !" }
+            },
+            {
+                emoji: "🌸",
+                en: { category: "Fresh Bloom", text: "Like cherry blossoms after winter's chill—a fresh new chapter brings joy and thrill!" },
+                bg: { category: "Пролетно обновление", text: "Като цъфнали дръвчета през пролетта — предстои ти свежо и вдъхновяващо ново начало!" },
+                fr: { category: "Renouveau fleuri", text: "Comme les fleurs au printemps après l'hiver : un tout nouveau chapitre s'ouvre plein de promesses !" }
+            },
+            {
+                emoji: "⏰",
+                en: { category: "Right Place, Right Time", text: "Every train caught, every chance seized—2027 puts you right where fortune pleases!" },
+                bg: { category: "Точно навреме", text: "На точното място в точния момент — през 2027-а късметът винаги ще те изпреварва с усмивка!" },
+                fr: { category: "Au bon moment", text: "Chaque train attrapé, chaque chance saisie : en 2027, tu seras toujours au bon endroit au bon moment !" }
+            },
+            {
+                emoji: "🌻",
+                en: { category: "Abundant Harvest", text: "Every seed of effort you planted with care—blossoms into rewards beyond compare!" },
+                bg: { category: "Богата реколта", text: "Всяко усилие, което си вложил с любов, ще ти се отплати стократно през 2027-а!" },
+                fr: { category: "Belle récolte", text: "Chaque graine d'effort semée avec patience portera ses plus beaux fruits en 2027 !" }
+            },
+            {
+                emoji: "🌠",
+                en: { category: "Secret Wish", text: "That quiet wish you kept close in your heart—2027 is when it gets its shining start!" },
+                bg: { category: "Сбъдната мечта", text: "Онази тиха мечта, която пазиш в сърцето си — през 2027-а започва да се сбъдва!" },
+                fr: { category: "Vœu exaucé", text: "Ce rêve discret que tu gardes précieusement au cœur va enfin prendre vie en 2027 !" }
+            },
+            {
+                emoji: "🌈",
+                en: { category: "Radiant Joy", text: "After every cloud appears a bright rainbow—2027 fills your days with a happy glow!" },
+                bg: { category: "Истинско щастие", text: "Дъга след всеки дъжд и светлина в очите — 2027-а ти носи чисто и споделено щастие!" },
+                fr: { category: "Bonheur radieux", text: "Après chaque nuage brille un arc-en-ciel : 2027 remplit tes journées d'une joie lumineuse !" }
+            }
+        ];
+
+        // DOM Elements
+        const langButtons = document.querySelectorAll('.lang-btn');
+        const badgeText = document.getElementById('badgeText');
+        const mainTitle = document.getElementById('mainTitle');
+        const subtitleText = document.getElementById('subtitleText');
+        const nameInputLabel = document.getElementById('nameInputLabel');
+        const userNameInput = document.getElementById('userNameInput');
+        const banitsaSvg = document.getElementById('banitsaSvg');
+        const banitsaSlicesGroup = document.getElementById('banitsaSlices');
+        const wheelHintText = document.getElementById('wheelHintText');
+        const banitsaSection = document.getElementById('banitsaSection');
+        const randomFortuneBtn = document.getElementById('randomFortuneBtn');
+        const randomFortuneBtnText = document.getElementById('randomFortuneBtnText');
+        const fortuneCardContainer = document.getElementById('fortuneCardContainer');
+        const fortuneCardInner = document.getElementById('fortuneCardInner');
+        const fortuneEmoji = document.getElementById('fortuneEmoji');
+        const fortuneOwnerLabel = document.getElementById('fortuneOwnerLabel');
+        const fortuneCategory = document.getElementById('fortuneCategory');
+        const fortuneText = document.getElementById('fortuneText');
+        const nativeShareBtn = document.getElementById('nativeShareBtn');
+        const nativeShareBtnText = document.getElementById('nativeShareBtnText');
+        const copyFortuneBtn = document.getElementById('copyFortuneBtn');
+        const copyFortuneBtnText = document.getElementById('copyFortuneBtnText');
+        const pickAgainBtn = document.getElementById('pickAgainBtn');
+        const pickAgainBtnText = document.getElementById('pickAgainBtnText');
+        const copyFeedback = document.getElementById('copyFeedback');
+        const toggleAllBtn = document.getElementById('toggleAllBtn');
+        const toggleAllText = document.getElementById('toggleAllText');
+        const toggleChevron = document.getElementById('toggleChevron');
+        const allFortunesContainer = document.getElementById('allFortunesContainer');
+        const allFortunesGrid = document.getElementById('allFortunesGrid');
+        const searchFortunesInput = document.getElementById('searchFortunesInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        const searchResultCount = document.getElementById('searchResultCount');
+        const footerText = document.getElementById('footerText');
+        const confettiContainer = document.getElementById('confettiContainer');
+
+        let currentLang = detectInitialLanguage();
+        let currentFortuneIndex = null;
+        let copyFeedbackTimer = null;
+
+        // Detect preferred language from URL (?lang=), localStorage, or browser language
+        function detectInitialLanguage() {
+            const supported = ['en', 'bg', 'fr'];
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const urlLang = (params.get('lang') || '').toLowerCase().slice(0, 2);
+                if (supported.includes(urlLang)) return urlLang;
+            } catch (_) {}
+
+            try {
+                const saved = localStorage.getItem('banitsa_lang');
+                if (supported.includes(saved)) return saved;
+            } catch (_) {}
+
+            const browserLang = (navigator.language || 'en').toLowerCase().slice(0, 2);
+            return supported.includes(browserLang) ? browserLang : 'en';
+        }
+
+        // Format quotes appropriately for each language
+        function formatQuote(text, lang) {
+            if (lang === 'bg') return `„${text}“`;
+            if (lang === 'fr') return `« ${text} »`;
+            return `"${text}"`;
+        }
+
+        // Apply active language across the entire interface
+        function applyLanguage(lang) {
+            if (!UI_TRANSLATIONS[lang]) return;
+            currentLang = lang;
+
+            try {
+                localStorage.setItem('banitsa_lang', lang);
+            } catch (_) {}
+
+            const t = UI_TRANSLATIONS[lang];
+            document.documentElement.lang = lang;
+            document.title = t.pageTitle;
+
+            badgeText.textContent = t.badge;
+            mainTitle.textContent = t.mainTitle;
+            subtitleText.innerHTML = t.subtitleHtml;
+            nameInputLabel.textContent = t.nameLabel;
+            userNameInput.placeholder = t.namePlaceholder;
+            banitsaSvg.setAttribute('aria-label', t.svgAriaLabel);
+            wheelHintText.textContent = t.wheelHint;
+            randomFortuneBtnText.textContent = t.pickBtn;
+            nativeShareBtnText.textContent = t.shareBtn;
+            copyFortuneBtnText.textContent = t.copyBtn;
+            pickAgainBtnText.textContent = t.pickAgainBtn;
+            copyFeedback.textContent = t.copyFeedback;
+            searchFortunesInput.placeholder = t.searchPlaceholder;
+            clearSearchBtn.setAttribute('aria-label', t.clearSearchAria);
+            footerText.textContent = t.footer;
+
+            const isExpanded = !allFortunesContainer.classList.contains('hidden');
+            toggleAllText.textContent = isExpanded ? t.hideAll(FORTUNES.length) : t.seeAll(FORTUNES.length);
+
+            // Update language switcher button styles
+            langButtons.forEach((btn) => {
+                const isActive = btn.dataset.lang === lang;
+                btn.setAttribute('aria-pressed', String(isActive));
+                if (isActive) {
+                    btn.classList.add('bg-burgundy', 'text-cream', 'shadow-sm');
+                    btn.classList.remove('text-burgundy/80', 'hover:bg-cream');
+                } else {
+                    btn.classList.remove('bg-burgundy', 'text-cream', 'shadow-sm');
+                    btn.classList.add('text-burgundy/80', 'hover:bg-cream');
+                }
+            });
+
+            // Update slice aria-labels
+            buildBanitsaSlices();
+
+            // Re-render currently revealed fortune if one is shown
+            if (currentFortuneIndex !== null) {
+                renderCurrentFortune();
+            }
+
+            // Re-render all fortunes grid with current search filter
+            renderAllFortunes(searchFortunesInput.value);
+        }
+
+        // Build clickable & keyboard-accessible Banitsa pastry slices
+        function buildBanitsaSlices() {
+            banitsaSlicesGroup.innerHTML = '';
+            const t = UI_TRANSLATIONS[currentLang];
+            const numSlices = 8;
+            const cx = 150;
+            const cy = 150;
+            const r = 135;
+
+            for (let i = 0; i < numSlices; i++) {
+                const startAngle = (i * 2 * Math.PI) / numSlices;
+                const endAngle = ((i + 1) * 2 * Math.PI) / numSlices;
+                const x1 = cx + r * Math.cos(startAngle);
+                const y1 = cy + r * Math.sin(startAngle);
+                const x2 = cx + r * Math.cos(endAngle);
+                const y2 = cy + r * Math.sin(endAngle);
+
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                path.setAttribute('d', `M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 0 1 ${x2} ${y2} Z`);
+                path.setAttribute('fill', i % 2 === 0 ? '#E5A93C' : '#D4922A');
+                path.setAttribute('stroke', '#FFF8E7');
+                path.setAttribute('stroke-width', '3.5');
+                path.setAttribute('role', 'button');
+                path.setAttribute('tabindex', '0');
+                path.setAttribute('aria-label', t.sliceAriaLabel(i + 1));
+                path.classList.add('banitsa-slice');
+                path.addEventListener('click', triggerFortuneReveal);
+                path.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        triggerFortuneReveal();
+                    }
+                });
+                banitsaSlicesGroup.appendChild(path);
+
+                // Subtle pastry swirl accent on each slice
+                const midAngle = (startAngle + endAngle) / 2;
+                const tx = cx + 82 * Math.cos(midAngle);
+                const ty = cy + 82 * Math.sin(midAngle);
+                const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                label.setAttribute('x', tx);
+                label.setAttribute('y', ty + 6);
+                label.setAttribute('text-anchor', 'middle');
+                label.setAttribute('font-size', '18');
+                label.setAttribute('pointer-events', 'none');
+                label.textContent = i % 2 === 0 ? '🍀' : '🎉';
+                banitsaSlicesGroup.appendChild(label);
+            }
+        }
+
+        // Launch celebratory CSS confetti (mobile-friendly count)
+        function launchConfetti() {
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                return;
+            }
+            const colors = ['#E5A93C', '#7A1C1C', '#F5E6C4', '#D4922A', '#9E2A2B', '#FFFFFF'];
+            const count = window.innerWidth < 640 ? 24 : 36;
+            for (let i = 0; i < count; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = `${Math.random() * 100}vw`;
+                piece.style.backgroundColor = colors[i % colors.length];
+                piece.style.animationDuration = `${2.0 + Math.random() * 1.6}s`;
+                piece.style.animationDelay = `${Math.random() * 0.25}s`;
+                confettiContainer.appendChild(piece);
+                setTimeout(() => piece.remove(), 4000);
+            }
+        }
+
+        // Update personalized owner label
+        function updateOwnerLabel() {
+            const t = UI_TRANSLATIONS[currentLang];
+            const name = userNameInput.value.trim();
+            fortuneOwnerLabel.textContent = name ? t.ownerNamed(name) : t.ownerDefault;
+        }
+
+        // Render the currently selected fortune in the active language
+        function renderCurrentFortune() {
+            if (currentFortuneIndex === null) return;
+            const fortune = FORTUNES[currentFortuneIndex];
+            const localized = fortune[currentLang];
+
+            fortuneEmoji.textContent = fortune.emoji;
+            fortuneCategory.textContent = localized.category;
+            fortuneText.textContent = formatQuote(localized.text, currentLang);
+            updateOwnerLabel();
+        }
+
+        // Reveal a random fortune
+        function triggerFortuneReveal() {
+            let nextIndex = Math.floor(Math.random() * FORTUNES.length);
+            if (FORTUNES.length > 1 && nextIndex === currentFortuneIndex) {
+                nextIndex = (nextIndex + 1) % FORTUNES.length;
+            }
+            currentFortuneIndex = nextIndex;
+            renderCurrentFortune();
+
+            // Restart slip reveal animation cleanly
+            fortuneCardInner.classList.remove('animate-slip');
+            void fortuneCardInner.offsetWidth;
+            fortuneCardInner.classList.add('animate-slip');
+
+            banitsaSection.classList.add('hidden');
+            fortuneCardContainer.classList.remove('hidden');
+            copyFeedback.classList.add('hidden');
+            launchConfetti();
+
+            if (window.innerWidth < 640) {
+                fortuneCardContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        // Build localized share message
+        function getShareText() {
+            if (currentFortuneIndex === null) return '';
+            const t = UI_TRANSLATIONS[currentLang];
+            const fortune = FORTUNES[currentFortuneIndex];
+            const localized = fortune[currentLang];
+            const name = userNameInput.value.trim();
+            const prefix = name ? t.sharePrefixNamed(name) : t.sharePrefixDefault;
+            return `${prefix} ${fortune.emoji} [${localized.category}]: ${formatQuote(localized.text, currentLang)}`;
+        }
+
+        // Show brief copy confirmation
+        function showCopyFeedback() {
+            copyFeedback.classList.remove('hidden');
+            clearTimeout(copyFeedbackTimer);
+            copyFeedbackTimer = setTimeout(() => {
+                copyFeedback.classList.add('hidden');
+            }, 2800);
+        }
+
+        // Copy revealed fortune to clipboard (modern API + mobile/iFrame fallback)
+        async function copyFortune() {
+            const shareText = getShareText();
+            if (!shareText) return;
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                try {
+                    await navigator.clipboard.writeText(shareText);
+                    showCopyFeedback();
+                    return;
+                } catch (_) {
+                    // Fall back to legacy execCommand below
+                }
+            }
+
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = shareText;
+            tempTextarea.setAttribute('readonly', '');
+            tempTextarea.style.position = 'fixed';
+            tempTextarea.style.opacity = '0';
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            tempTextarea.setSelectionRange(0, shareText.length);
+            try {
+                document.execCommand('copy');
+                showCopyFeedback();
+            } catch (err) {
+                console.error('Copy failed:', err);
+            }
+            document.body.removeChild(tempTextarea);
+        }
+
+        // Native mobile share (WhatsApp, Viber, iMessage, etc.)
+        async function nativeShareFortune() {
+            const shareText = getShareText();
+            if (!shareText || !navigator.share) return;
+            const t = UI_TRANSLATIONS[currentLang];
+            try {
+                await navigator.share({
+                    title: t.shareTitle,
+                    text: shareText,
+                    url: window.location.href
+                });
+            } catch (err) {
+                if (err && err.name !== 'AbortError') {
+                    copyFortune();
+                }
+            }
+        }
+
+        // Render searchable grid of all fortunes
+        function renderAllFortunes(filterText = '') {
+            allFortunesGrid.innerHTML = '';
+            const t = UI_TRANSLATIONS[currentLang];
+            const query = filterText.trim().toLowerCase();
+
+            const hasQuery = query.length > 0;
+            clearSearchBtn.classList.toggle('hidden', !hasQuery);
+            clearSearchBtn.classList.toggle('flex', hasQuery);
+
+            const filtered = FORTUNES
+                .map((item, idx) => ({ item, localized: item[currentLang], idx }))
+                .filter(({ item, localized, idx }) => {
+                    if (!query) return true;
+                    return localized.category.toLowerCase().includes(query) ||
+                           localized.text.toLowerCase().includes(query) ||
+                           item.emoji.includes(query) ||
+                           `#${idx + 1}`.includes(query);
+                });
+
+            if (query) {
+                searchResultCount.textContent = t.resultCount(filtered.length, FORTUNES.length);
+                searchResultCount.classList.remove('hidden');
+            } else {
+                searchResultCount.classList.add('hidden');
+            }
+
+            if (filtered.length === 0) {
+                const emptyMsg = document.createElement('p');
+                emptyMsg.className = 'col-span-full text-center text-sm text-stone-500 py-6';
+                emptyMsg.textContent = t.noMatches(filterText.trim());
+                allFortunesGrid.appendChild(emptyMsg);
+                return;
+            }
+
+            const fragment = document.createDocumentFragment();
+            filtered.forEach(({ item, localized, idx }) => {
+                const card = document.createElement('div');
+                card.className = 'bg-white/95 rounded-xl p-4 border border-gold/35 shadow-sm hover:shadow-md hover:border-gold transition flex flex-col justify-between';
+
+                const wrapper = document.createElement('div');
+
+                const headerRow = document.createElement('div');
+                headerRow.className = 'flex items-center justify-between gap-2 mb-2';
+
+                const pill = document.createElement('span');
+                pill.className = 'inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-burgundy bg-burgundy/10 px-2.5 py-1 rounded-full';
+
+                const emojiSpan = document.createElement('span');
+                emojiSpan.setAttribute('aria-hidden', 'true');
+                emojiSpan.textContent = item.emoji;
+
+                const categorySpan = document.createElement('span');
+                categorySpan.textContent = localized.category;
+
+                pill.appendChild(emojiSpan);
+                pill.appendChild(categorySpan);
+
+                const numberSpan = document.createElement('span');
+                numberSpan.className = 'text-xs text-stone-400 font-medium shrink-0';
+                numberSpan.textContent = `#${idx + 1}`;
+
+                headerRow.appendChild(pill);
+                headerRow.appendChild(numberSpan);
+
+                const textEl = document.createElement('p');
+                textEl.className = 'font-serif text-sm sm:text-base text-stone-800 italic leading-relaxed';
+                textEl.textContent = formatQuote(localized.text, currentLang);
+
+                wrapper.appendChild(headerRow);
+                wrapper.appendChild(textEl);
+                card.appendChild(wrapper);
+                fragment.appendChild(card);
+            });
+
+            allFortunesGrid.appendChild(fragment);
+        }
+
+        // Enable native share button when supported by device/browser
+        if (typeof navigator.share === 'function') {
+            nativeShareBtn.classList.remove('hidden');
+            nativeShareBtn.classList.add('flex');
+            nativeShareBtn.addEventListener('click', nativeShareFortune);
+        }
+
+        // Event Listeners
+        langButtons.forEach((btn) => {
+            btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+        });
+
+        randomFortuneBtn.addEventListener('click', triggerFortuneReveal);
+        copyFortuneBtn.addEventListener('click', copyFortune);
+
+        pickAgainBtn.addEventListener('click', () => {
+            fortuneCardContainer.classList.add('hidden');
+            banitsaSection.classList.remove('hidden');
+            copyFeedback.classList.add('hidden');
+        });
+
+        userNameInput.addEventListener('input', () => {
+            if (!fortuneCardContainer.classList.contains('hidden')) {
+                updateOwnerLabel();
+            }
+        });
+
+        searchFortunesInput.addEventListener('input', (e) => {
+            renderAllFortunes(e.target.value);
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+            searchFortunesInput.value = '';
+            renderAllFortunes('');
+            searchFortunesInput.focus();
+        });
+
+        toggleAllBtn.addEventListener('click', () => {
+            const t = UI_TRANSLATIONS[currentLang];
+            const isHidden = allFortunesContainer.classList.contains('hidden');
+            if (isHidden) {
+                allFortunesContainer.classList.remove('hidden');
+                toggleAllText.textContent = t.hideAll(FORTUNES.length);
+                toggleChevron.style.transform = 'rotate(180deg)';
+                toggleAllBtn.setAttribute('aria-expanded', 'true');
+            } else {
+                allFortunesContainer.classList.add('hidden');
+                toggleAllText.textContent = t.seeAll(FORTUNES.length);
+                toggleChevron.style.transform = 'rotate(0deg)';
+                toggleAllBtn.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // Initialize app
+        applyLanguage(currentLang);
+    </script>
+</body>
+</html>
